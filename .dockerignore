@@ -1,0 +1,14 @@
+.env
+.env.*
+.git
+.vercel
+.vercelignore
+node_modules
+vendor
+storage/app/public
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+bootstrap/cache/*.php
+public/storage

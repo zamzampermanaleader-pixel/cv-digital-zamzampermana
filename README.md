@@ -9,7 +9,7 @@
 
 ## Deployment
 
-See [DEPLOYMENT-VERCEL-FILESS-MYSQL.md](./DEPLOYMENT-VERCEL-FILESS-MYSQL.md) for the Vercel and Filess.io MySQL setup (without Docker).
+See [DEPLOYMENT-VERCEL-FILESS-MYSQL.md](./DEPLOYMENT-VERCEL-FILESS-MYSQL.md) for the Vercel Container Runtime and Filess.io MySQL setup.
 
 ## About Laravel
 
