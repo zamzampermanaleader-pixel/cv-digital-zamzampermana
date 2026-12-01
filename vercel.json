@@ -3,17 +3,23 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  
+  "version": 2,
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.9.0",
-      "maxDuration": 60
+      "runtime": "vercel-php@*"
     }
   },
   "routes": [
-    { "src": "/build/(.*)", "dest": "/public/build/$1" },
-    { "src": "/image/(.*)", "dest": "/public/image/$1" },
-    { "src": "/favicon.ico", "dest": "/public/favicon.ico" },
-    { "src": "/robots.txt", "dest": "/public/robots.txt" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/build/(.*)",
+      "dest": "/public/build/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
   ]
-}
+  }
+
+
