@@ -4,8 +4,10 @@ namespace Database\Seeders;
 
 use App\Models\Education;
 use App\Models\Experience;
-use App\Models\Skill;
+use App\Models\Profile;
 use App\Models\Project;
+use App\Models\Setting;
+use App\Models\Skill;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -119,6 +121,33 @@ class ImportLegacyCvContentSeeder extends Seeder
                         'is_featured' => false,
                         'is_visible' => true,
                     ])
+                );
+            }
+
+            Profile::query()->firstOrCreate([], [
+                'full_name' => 'Zamzam Permana',
+                'headline' => 'Mahasiswa Sistem Informasi',
+                'summary' => 'Saya adalah pribadi yang bertanggung jawab, kreatif, teliti, dan mampu bekerja secara individu maupun dalam tim. Saya memiliki minat dalam desain grafis, desain UI/UX, pengembangan website, dan analisis data.',
+                'is_published' => true,
+            ]);
+
+            $settings = [
+                'organizations' => [
+                    ['jabatan' => 'Ketua', 'nama' => 'LDK Badassalam UBSI'],
+                    ['jabatan' => 'Pengurus', 'nama' => 'FSLDK Priangan Timur'],
+                    ['jabatan' => 'Pengurus', 'nama' => 'Dewan Saka Bakti Husada Kota Tasikmalaya'],
+                ],
+                'hobbies' => ['Memasak', 'Bulu Tangkis'],
+                'languages' => ['Bahasa Indonesia'],
+            ];
+
+            foreach ($settings as $key => $value) {
+                Setting::query()->firstOrCreate(
+                    ['key' => $key],
+                    [
+                        'value' => json_encode($value, JSON_UNESCAPED_UNICODE),
+                        'group' => 'cv',
+                    ]
                 );
             }
         });

@@ -12,7 +12,7 @@
         $ringkasan = $profile?->summary
             ?: 'Saya adalah pribadi yang bertanggung jawab, kreatif, teliti, dan mampu bekerja secara individu maupun dalam tim. Saya memiliki minat dalam desain grafis, desain UI/UX, pengembangan website, dan analisis data.';
 
-        $fotoDefault = 'image/foto-zamzam.jpg';
+        $fotoDefault = 'image/zamzam-cv-photo.jpeg';
 
         $photo = $profile?->photo
             ? asset('storage/' . ltrim($profile->photo, '/'))
