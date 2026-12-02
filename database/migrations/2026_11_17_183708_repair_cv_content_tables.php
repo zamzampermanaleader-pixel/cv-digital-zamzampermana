@@ -11,40 +11,40 @@ return new class extends Migration
     {
         /*
         |--------------------------------------------------------------------------
-        | Tabel education
+        | Tabel educations
         |--------------------------------------------------------------------------
-        | Model Education menggunakan tabel education (singular).
+        | Model Education menggunakan tabel educations.
         */
-        if (Schema::hasTable('education')) {
-            Schema::table('education', function (Blueprint $table) {
-                if (! Schema::hasColumn('education', 'institution')) {
+        if (Schema::hasTable('educations')) {
+            Schema::table('educations', function (Blueprint $table) {
+                if (! Schema::hasColumn('educations', 'institution')) {
                     $table->string('institution')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'degree')) {
+                if (! Schema::hasColumn('educations', 'degree')) {
                     $table->string('degree')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'field_of_study')) {
+                if (! Schema::hasColumn('educations', 'field_of_study')) {
                     $table->string('field_of_study')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'location')) {
+                if (! Schema::hasColumn('educations', 'location')) {
                     $table->string('location')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'start_date')) {
+                if (! Schema::hasColumn('educations', 'start_date')) {
                     $table->date('start_date')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'end_date')) {
+                if (! Schema::hasColumn('educations', 'end_date')) {
                     $table->date('end_date')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'is_current')) {
+                if (! Schema::hasColumn('educations', 'is_current')) {
                     $table->boolean('is_current')->default(false);
                 }
-                if (! Schema::hasColumn('education', 'description')) {
+                if (! Schema::hasColumn('educations', 'description')) {
                     $table->text('description')->nullable();
                 }
-                if (! Schema::hasColumn('education', 'sort_order')) {
+                if (! Schema::hasColumn('educations', 'sort_order')) {
                     $table->integer('sort_order')->default(0);
                 }
-                if (! Schema::hasColumn('education', 'is_visible')) {
+                if (! Schema::hasColumn('educations', 'is_visible')) {
                     $table->boolean('is_visible')->default(true);
                 }
             });
