@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+
 $storagePath = sys_get_temp_dir().DIRECTORY_SEPARATOR.'laravel-storage';
 $cachePath = $storagePath.DIRECTORY_SEPARATOR.'bootstrap-cache';
 
@@ -50,4 +52,10 @@ foreach ($runtimeEnvironment as $name => $value) {
     $_SERVER[$name] = $value;
 }
 
-require __DIR__.'/../public/index.php';
+define('LARAVEL_START', microtime(true));
+
+require __DIR__.'/../vendor/autoload.php';
+
+$app = require __DIR__.'/../bootstrap/app.php';
+$app->useStoragePath($storagePath);
+$app->handleRequest(Request::capture());
